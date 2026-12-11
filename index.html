@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is growing in sustainable enterprise today</title>
+<meta name="claude:search" content="An illustrated garden-themed website showing four seed packets that each stand for a sector moving toward sustainable business. Hovering flips a hand-drawn packet to its back, and clicking opens an in-depth view with a root web linking the sector to the economic causes of social and environmental problems. It sits on a painted daytime valley of sky, clouds, mountains and grass, with a hanging wooden sign, a bird with a speech bubble, and floating packets, like a seed rack or garden-center display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, hopeful, hand-made garden-center display
+   IDEA: a seed rack at a garden center, packets you can turn over, roots you can dig up
+   PICTURE: soft outdoor scene behind a hanging wooden sign and four floating packets
+   COLOUR and TYPE: sky blue and meadow greens, warm wood brown sign, sun yellow accent; Alfa Slab One for painted sign lettering, Nunito body
+   LAYOUT: sign at top, bird's speech bubble, packets centered side by side, in-depth view opens over the garden */
+:root{color-scheme:light;--sky:#BFE4F7;--sky2:#DFF2FB;--sun:#FFD36B;--hill3:#A9D59A;--hill2:#86C27A;--hill1:#6BAF62;--cloud:#FFFFFF;--wood:#8B5A2B;--wood2:#6E431D;--ink:#22301c;--soft:#4d5b45;--paper:#ffffff;--line:#dfe6d8;--accent:#E08A1E;--leaf:#3B6D11;--soil:#F3E3C8;--soilink:#5a3b1c}
+
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.scene{position:fixed;inset:0;z-index:-1;background:#9ed3f7 url(img/background.jpg) center 80%/cover no-repeat}
+</style>
+<div class="scene" aria-hidden="true"></div>
+
+<style>
+.signwrap{display:flex;justify-content:center;padding:clamp(20px,4vw,44px) 16px 0}
+.sign{position:relative;max-width:900px;width:100%;padding:28px clamp(18px,4vw,48px) 30px;background:var(--wood);background-image:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(0,0,0,.16) 38px 40px);border:6px solid var(--wood2);border-radius:16px;box-shadow:0 10px 0 rgba(60,35,10,.35)}
+.sign::before,.sign::after{content:"";position:absolute;top:-60px;width:4px;height:60px;background:#5a3b1c}
+.sign::before{left:16%}.sign::after{right:16%}
+.sign h1{margin:0;font:400 clamp(26px,4.4vw,48px)/1.1 "Alfa Slab One",Georgia,serif;color:#FFF1D6;text-align:center;text-wrap:balance;text-shadow:0 2px 0 #4a2c10}
+.nail{position:absolute;top:12px;width:10px;height:10px;border-radius:50%;background:#3e2610}
+.nail.l{left:14px}.nail.r{right:14px}
+@media(max-width:600px){.sign::before,.sign::after{display:none}}
+</style>
+<header class="signwrap">
+  <div class="sign"><span class="nail l"></span><span class="nail r"></span>
+    <h1>What is Growing in Sustainable Enterprise Today?</h1>
+  </div>
+</header>
+
+<style>
+.tip{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin:clamp(26px,4vw,40px) auto 0;padding:0 16px;max-width:720px}
+.bubble{position:relative;background:var(--paper);color:var(--ink);border:3px solid var(--leaf);border-radius:22px;padding:14px 20px;font-weight:600;font-size:17px;box-shadow:0 6px 0 rgba(40,90,130,.15)}
+.bubble::after{content:"";position:absolute;left:-14px;bottom:18px;border:10px solid transparent;border-right:14px solid var(--leaf);border-left:0}
+.bubble b{color:var(--leaf)}
+.tp{display:none}@media (hover:none){.hv{display:none}.tp{display:inline}}
+.bird{flex:none;width:64px;height:64px;order:-1}
+</style>
+<div class="tip">
+  <svg class="bird" viewBox="0 0 64 64" aria-hidden="true">
+    <ellipse cx="32" cy="40" rx="20" ry="16" fill="#E08A1E"/>
+    <circle cx="44" cy="26" r="12" fill="#E08A1E"/>
+    <path d="M18 38 Q28 30 38 40 Q28 46 18 38Z" fill="#B8650F"/>
+    <circle cx="48" cy="24" r="2.5" fill="#22301c"/>
+    <path d="M55 26 L63 28 L55 31Z" fill="#FFD36B"/>
+    <path d="M26 55 V62 M36 55 V62" stroke="#6E431D" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <p class="bubble" id="bubble"><b>Psst!</b> <span class="hv">Hover over a packet to peek at its back.</span><span class="tp">Tap “Flip packet” to peek at the back.</span> Click a packet to dig down into its roots.</p>
+</div>
+
+<style>
+.rack{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,40px);padding:clamp(26px,4vw,48px) 16px 70px;max-width:1240px;margin:0 auto}
+.slot{display:flex;flex-direction:column;align-items:center;gap:10px;width:clamp(150px,20vw,250px)}
+.card{display:block;width:100%;aspect-ratio:673/1000;perspective:1200px;animation:bob 5s ease-in-out infinite alternate;border-radius:14px;text-decoration:none;color:inherit}
+.card:focus-visible{outline:4px solid var(--accent);outline-offset:6px}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+.inner{position:relative;width:100%;height:100%;transition:transform .7s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 14px 12px rgba(30,70,40,.22))}
+.face img{width:100%;height:100%;object-fit:contain;display:block}
+.face.back{transform:rotateY(180deg)}
+@media (hover:hover){.card:hover .inner,.card:focus-visible .inner{transform:rotateY(180deg)}}
+.slot.flipped .inner{transform:rotateY(180deg)}
+.label{font-weight:800;color:var(--ink);background:var(--paper);border-radius:999px;padding:4px 14px;font-size:15px}
+.flip{display:none;font:600 14px Nunito,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--leaf);background:var(--paper);color:var(--leaf);cursor:pointer}
+@media (hover:none){.flip{display:block}}
+@media(max-width:600px){.slot{width:calc(50% - 12px)}.rack{gap:24px 18px}}
+</style>
+<main class="rack" id="rack"></main>
+
+<style>
+.detail{position:fixed;inset:0;z-index:5;background:rgba(200,232,250,.6);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);overflow-y:auto;padding:clamp(12px,3vw,40px) 12px;display:none}
+.detail.open{display:block}
+.panel{max-width:1040px;margin:0 auto;background:var(--paper);border-radius:22px;box-shadow:0 18px 40px rgba(40,90,130,.18);padding:clamp(20px,3.5vw,40px);border:4px solid var(--wood)}
+.top{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.kicker{margin:0;color:var(--leaf);font-weight:800}
+.panel h2{margin:2px 0 4px;font:400 clamp(30px,4vw,44px)/1.05 "Alfa Slab One",Georgia,serif;color:var(--ink)}
+.close{font:800 15px Nunito,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--wood);color:#FFF1D6;cursor:pointer}
+.close:focus-visible,.flip:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sample{margin:4px 0 0;font-size:13px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,36px);margin-top:22px}
+.pics{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-content:start}
+.pics figure{margin:0}.pics img{width:100%;aspect-ratio:673/1000;object-fit:contain;border-radius:12px;background:var(--sky2)}
+.pics figcaption{font-size:13px;color:var(--soft);text-align:center;margin-top:4px}
+.secs{display:grid;gap:0}
+.sec{padding:12px 0;border-bottom:1px solid var(--line)}
+.sec:first-child{padding-top:0}
+.sec h3{margin:0;font-size:17px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+.sec h3 span{font-size:13px;font-weight:600;color:var(--soft)}
+.sec p{margin:2px 0 0;color:var(--soft)}.sec ul,.case ul{margin:4px 0 0;padding-left:20px;color:var(--soft)}.sec li,.case li{margin:2px 0}
+.meter{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.meter i{height:9px;border-radius:9px;background:var(--line)}.meter i.on{background:var(--leaf)}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="panel" id="panel"></div>
+</section>
+
+<style>
+.roots{margin-top:30px}
+.roots h3{margin:0 0 4px;font:400 26px/1.1 "Alfa Slab One",Georgia,serif}
+.roots>p{margin:0 0 14px;color:var(--soft)}
+.web{position:relative;border-radius:16px;overflow:hidden;background:linear-gradient(var(--sky2) 0 76px,var(--soil) 76px)}
+.web svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:16px}
+.chip{text-align:center;font-weight:800;padding:10px 6px;border-radius:10px;background:var(--paper);border:2px solid var(--line);font-size:15px}
+.chip.on{border-color:var(--accent);background:var(--accent);color:#2b1a0b}
+.rrow{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:70px}
+.rootbox{text-align:center;padding:10px 6px;border-radius:10px;background:var(--paper);border:2px dashed var(--soilink);color:var(--soilink);opacity:.55}
+.cases{margin-top:30px}.cases h3{margin:0 0 10px;font:400 26px/1.1 "Alfa Slab One",Georgia,serif}
+.case{padding:14px 0;border-top:1px solid var(--line)}.case b{font-size:17px}.case ul{max-width:75ch}
+.srcs{margin-top:22px;font-size:14px;color:var(--soft)}.srcs ul{margin:6px 0 0;padding-left:20px}.srcs a{color:var(--leaf)}
+@media(max-width:600px){.web{background:var(--soil)}.web>svg,.web>.row:not(.rrow){display:none}.rrow{grid-template-columns:1fr;margin-top:0;gap:8px}.rootbox{text-align:start}.rootbox small{display:block!important}}
+.rootbox.on{opacity:1;border-style:solid}
+.rootbox b{display:block;font-size:15px}.rootbox small{font-size:13px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
+.link{padding:14px 16px;border-radius:12px;background:var(--soil);color:var(--soilink)}
+.link b{display:block}
+@media(max-width:520px){.rootbox small{display:none}.chip,.rootbox b{font-size:13px}.row{gap:6px;padding:10px}}
+</style>
+
+<script>
+{
+const roots=[
+  {id:'commons',name:'Tragedy of the commons',sub:'Shared resources, no one protects'},
+  {id:'ext',name:'Externalities',sub:'Costs pushed onto others'},
+  {id:'lin',name:'Linear production',sub:'Take, make, waste'},
+  {id:'over',name:'Overconsumption',sub:'Buying more than we need'},
+  {id:'conv',name:'Convenience and dependence',sub:'Stuck in comfortable patterns'}
+];
+const packets=[
+  {id:'energy',sector:'Renewable energy',short:'Energy',variety:'Renewable energy',
+   summary:'Clean power from sun, wind and water, and products designed around their whole life cycle.',
+   plant:['Fossil fuels → clean, local power','Judge products by their whole life, not just how they run'],
+   grow:['Solar and wind keep getting cheaper','Clean energy incentives','Buyers want verified green power'],
+   pests:['High upfront costs','A grid built for fossil fuels','Greenwashing: "green" labels with no proof'],
+   stage:3,stageText:'Growing fast, but not the default yet',
+   yield:['Cleaner air','Steadier long-term energy costs','Extra income for farms and landowners'],
+   friends:'Entrepreneurs, engineers, utilities, farmers, certifiers',
+   cases:[
+     {name:'Solar over farmland',pts:['Panels raised above working fields','One piece of land grows food and power']},
+     {name:'BMW i3',pts:['Materials picked using a full life cycle assessment','Carbon fiber made with renewable power','About 30–50% lower lifetime emissions than comparable cars']},
+     {name:'Green-e certification',pts:['Independent check that "green power" is real','Recommended by the EPA to avoid greenwashing']}
+   ],
+   sources:[
+     {t:'BMW Group: ISO certificate for the i3',u:'https://press.bmwgroup.com/global/article/detail/T0155165EN/'},
+     {t:'EPA: Green power certification',u:'https://epa.gov/green-power-markets/certification-and-verification'},
+     {t:'Green-e Energy',u:'https://www.green-e.org/?p=163'}
+   ],
+   links:{commons:'The atmosphere is shared, so everyone pays for each polluter.',
+          ext:'Fossil power’s price leaves out pollution and climate damage.',
+          conv:'Grids, cars and habits are built around fossil fuels.'}},
+  {id:'textiles',sector:'Textiles',short:'Textiles',variety:'Textiles',
+   summary:'Keeping fibers in use and out of the ocean.',
+   plant:['Buy, wear, toss → keep textiles in use','Selling products → providing a service'],
+   grow:['Sustainability saves money for seller and buyer','Rising awareness of microplastics','New laws, like France’s washer filter rule'],
+   pests:['Cheap fast fashion','Habits of overconsumption','Most people don’t know microfibers exist'],
+   stage:2,stageText:'Seedling: proven, but still the exception',
+   yield:['Savings for businesses and customers','Cleaner rivers and oceans','Materials kept out of landfill'],
+   friends:'Appliance makers, clothing brands, thrift shops, designers',
+   cases:[
+     {name:'Microfiber catchers',pts:['Guppyfriend wash bag and Cora Ball trap fibers in the drum','PlanetCare and Filtrol filters attach to the drain hose']},
+     {name:'Interface carpet tiles',pts:['Modular tiles: replace only the worn ones','EverGreen Lease: pay monthly instead of buying','ReEntry program takes old tiles back to reuse or recycle']},
+     {name:'Thrift and upcycling',pts:['Keeps clothes in use longer','Cheaper for buyers, nothing new made']}
+   ],
+   sources:[
+     {t:'Interface: EverGreen Lease',u:'https://interface.com/AU/en-AU/sustainability/evergreen-lease'},
+     {t:'PIRG: Do microfiber filters actually work?',u:'https://pirg.org/articles/do-microfiber-filters-actually-work/'}
+   ],
+   links:{commons:'The ocean is shared, so no one household feels responsible.',
+          over:'Fast fashion depends on buying more than we need.',
+          lin:'Most clothes are worn briefly, then thrown out.'}},
+  {id:'packaging',sector:'Packaging',short:'Packaging',variety:'Packaging',
+   summary:'Packaging designed for its next life: reused, refilled or composted.',
+   plant:['Single-use petroleum plastic → reusable and compostable','Choose the material for where the package ends up'],
+   grow:['Laws making brands responsible for packaging waste','Pushback on plastic from shoppers and cities','Bioplastics made from crops and food waste'],
+   pests:['Plastic is cheap and light','Bioplastics cost more','Few towns have industrial composting'],
+   stage:2,stageText:'Seedling: common in cups and cutlery, rare elsewhere',
+   yield:['Less litter and landfill','Packaging that returns to the soil','A story customers want to support'],
+   friends:'Packaging designers, chemists, manufacturers, composters',
+   cases:[
+     {name:'PLA (polylactic acid)',pts:['Material: fermented sugar from corn starch or sugarcane','Manufacturing: molded and formed like regular plastic','Design limits: low heat resistance and a weak moisture barrier, so best for cold cups, clamshells and cutlery','End of life: only composts in industrial facilities, so design clear labels so it doesn’t contaminate recycling']},
+     {name:'PHA (polyhydroxyalkanoates)',pts:['Material: grown inside bacteria during fermentation, even from food waste','Manufacturing: harvested from the bacteria, then molded into products','Design fit: breaks down in soil and seawater, so it suits items that escape into nature, like straws and coffee pods','Trade-off: costs more to produce']}
+   ],
+   sources:[
+     {t:'Waste Dive: The debate over PLA packaging',u:'https://www.wastedive.com/news/polylactic-acid-pla-bioplastic-compostable-packaging/729328/'},
+     {t:'Michigan State University: Making PLA more compostable',u:'https://www.canr.msu.edu/news/msu-school-of-packaging-researchers-make-a-sustainable-plastic-more-compostable'},
+     {t:'Biodegradation: How PHA breaks down in water, soil and compost',u:'https://link.springer.com/article/10.1007/s10532-025-10164-y'}
+   ],
+   links:{lin:'Most packaging is made for one use and one trip to the trash.',
+          conv:'Disposable wins because it’s easy.',
+          ext:'Towns and ecosystems pay for litter, not the brand.'}},
+  {id:'footwear',sector:'Footwear',short:'Footwear',variety:'Footwear',
+   summary:'Shoes you subscribe to, return and recycle.',
+   plant:['Own glued "Frankenstein" shoes → subscribe to recyclable ones','Design shoes to be taken apart'],
+   grow:['Runners replace shoes often anyway','Subscriptions reward sending pairs back','Plant-based materials that perform well'],
+   pests:['Most shoes are glued, mixed materials','Subscriptions cost more up front','Most of the industry hasn’t changed yet'],
+   stage:1,stageText:'Early sprout: lots of room to grow',
+   yield:['Materials stay in the loop','Ongoing brand–runner relationship','Far less landfill waste'],
+   friends:'Footwear designers, material engineers, recyclers, runners',
+   cases:[
+     {name:'On Cyclon',pts:['Running shoes you subscribe to and never own','Made partly from castor beans, designed to be recycled','Send worn pairs back, On turns them into new shoe parts']},
+     {name:'The rest of the industry',pts:['Most brands still downcycle old shoes into things like track surfaces','Recyclable shoes have mostly stayed in the pilot stage']}
+   ],
+   sources:[
+     {t:'Outside: On’s running shoe subscription',u:'https://www.outsideonline.com/outdoor-gear/run/on-running-shoe-subscription-recyclable'},
+     {t:'On: Cloudneo (Cyclon collection)',u:'https://www.on.com/products/cloudneo-42cloudneo'}
+   ],
+   links:{lin:'Glued, mixed materials can only go to landfill.',
+          over:'Frequent replacement makes the waste add up fast.',
+          ext:'Landfill and pollution costs aren’t in the price.'}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const img=(p,side)=>`img/${p.id}-${side}.png`;
+
+const rack=document.getElementById('rack');
+rack.innerHTML=packets.map((p,i)=>`
+  <div class="slot" id="slot-${p.id}">
+    <a class="card" href="#${p.id}" style="animation-delay:${-i*1.3}s" aria-label="${esc(p.sector)} packet. Open the in-depth view">
+      <div class="inner">
+        <div class="face front"><img src="${img(p,'front')}" alt="Front of the ${esc(p.sector)} seed packet"></div>
+        <div class="face back"><img src="${img(p,'back')}" alt="Back of the ${esc(p.sector)} seed packet"></div>
+      </div>
+    </a>
+    <span class="label">${esc(p.sector)}</span>
+    <button class="flip" type="button" data-id="${p.id}">Flip packet</button>
+  </div>`).join('');
+rack.addEventListener('click',e=>{
+  const b=e.target.closest('.flip'); if(!b)return;
+  document.getElementById('slot-'+b.dataset.id).classList.toggle('flipped');
+});
+
+const detail=document.getElementById('detail'),panel=document.getElementById('panel');
+let current=null,lastFocus=null;
+function sec(t,tag,body,extra=''){const b=Array.isArray(body)?`<ul>${body.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:`<p>${esc(body)}</p>`;return `<div class="sec"><h3>${t}<span>${tag}</span></h3>${b}${extra}</div>`}
+function render(p){
+  const meter=`<div class="meter" aria-label="Stage ${p.stage} of 4">${[1,2,3,4].map(n=>`<i class="${n<=p.stage?'on':''}"></i>`).join('')}</div>`;
+  panel.innerHTML=`
+    <div class="top">
+      <button class="close" type="button" id="close">← Back to the garden</button>
+      <div><p class="kicker">Seed packet</p><h2 id="dTitle">${esc(p.variety)}</h2>
+      <p style="margin:0;max-width:60ch;font-size:18px">${esc(p.summary)}</p>
+      ${p.draft?'<p class="sample">Draft text, to be replaced with your own notes.</p>':''}</div>
+    </div>
+    <div class="grid">
+      <div class="pics">
+        <figure><img src="${img(p,'front')}" alt="Front of the ${esc(p.sector)} packet"><figcaption>Front</figcaption></figure>
+        <figure><img src="${img(p,'back')}" alt="Back of the ${esc(p.sector)} packet"><figcaption>Back</figcaption></figure>
+      </div>
+      <div class="secs">
+        ${sec('Planting instructions','business model shift',p.plant)}
+        ${sec('Growing conditions','drivers',p.grow)}
+        ${sec('Pests and weeds','obstacles',p.pests)}
+        ${sec('Days till harvest','how mature',p.stageText,meter)}
+        ${sec('Yield','opportunity',p.yield)}
+        ${sec('Companion plants','partners',p.friends)}
+      </div>
+    </div>
+    <div class="roots">
+      <h3>Where it’s rooted</h3>
+      <p>The highlighted roots are the problems this sector is answering.</p>
+      <div class="web" id="web">
+        <svg id="wires" aria-hidden="true"></svg>
+        <div class="row">${packets.map(q=>`<div class="chip ${q.id===p.id?'on':''}" data-p="${q.id}">${esc(q.short)}</div>`).join('')}</div>
+        <div class="row rrow">${roots.map(r=>`<div class="rootbox ${p.links[r.id]?'on':''}" data-r="${r.id}"><b>${esc(r.name)}</b><small>${esc(r.sub)}</small></div>`).join('')}</div>
+      </div>
+      <div class="links">${roots.filter(r=>p.links[r.id]).map(r=>`<div class="link"><b>${esc(r.name)}</b>${esc(p.links[r.id])}</div>`).join('')}</div>
+    </div>
+    ${p.cases.length?`<div class="cases"><h3>Real-world examples</h3>${p.cases.map(c=>`<div class="case"><b>${esc(c.name)}</b><ul>${c.pts.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:''}
+    ${p.sources.length?`<div class="srcs"><b>Sources</b><ul>${p.sources.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></li>`).join('')}</ul></div>`:''}`;
+  document.getElementById('close').addEventListener('click',closeDetail);
+}
+function drawWires(){
+  const web=document.getElementById('web'),svg=document.getElementById('wires');
+  if(!web||!current)return;
+  const W=web.getBoundingClientRect();
+  let out='';
+  packets.forEach(q=>{
+    Object.keys(q.links).forEach(rid=>{
+      const a=web.querySelector(`[data-p="${q.id}"]`).getBoundingClientRect();
+      const b=web.querySelector(`[data-r="${rid}"]`).getBoundingClientRect();
+      const x1=a.left+a.width/2-W.left,y1=a.bottom-W.top,x2=b.left+b.width/2-W.left,y2=b.top-W.top,m=(y1+y2)/2;
+      const on=q.id===current.id;
+      out+=`<path d="M${x1} ${y1} C${x1} ${m},${x2} ${m},${x2} ${y2}" fill="none" stroke="${on?'#E08A1E':'#a07a50'}" stroke-width="${on?4:1.5}" stroke-linecap="round" opacity="${on?1:.35}"/>`;
+    });
+  });
+  svg.setAttribute('viewBox',`0 0 ${W.width} ${W.height}`);
+  svg.innerHTML=out;
+}
+const ro=new ResizeObserver(drawWires);
+function openDetail(p){
+  lastFocus=document.activeElement;
+  current=p;render(p);
+  detail.classList.add('open');document.body.style.overflow='hidden';
+  detail.scrollTop=0;
+  ro.disconnect();ro.observe(document.getElementById('web'));
+  requestAnimationFrame(drawWires);
+  document.getElementById('close').focus();
+}
+function closeDetail(){
+  if(location.hash){try{history.pushState('',document.title,location.pathname+location.search)}catch(err){location.hash=''}}
+  hide();
+}
+function hide(){
+  current=null;detail.classList.remove('open');document.body.style.overflow='';ro.disconnect();
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+function route(){
+  const p=packets.find(q=>'#'+q.id===location.hash);
+  if(p)openDetail(p);else if(current)hide();
+}
+window.addEventListener('hashchange',route);
+detail.addEventListener('click',e=>{if(e.target===detail)closeDetail()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&current)closeDetail()});
+route();
+}
+</script>
+</body>
+</html>
